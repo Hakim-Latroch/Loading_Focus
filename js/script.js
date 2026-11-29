@@ -1,3 +1,4 @@
+const gifAnimation = document.getElementById("gifAnimation");
 const loadingBar = document.getElementById("loadingBar");
 const timerDisplay = document.getElementById("timerDisplay");
 const startBtn = document.getElementById("startBtn");
@@ -9,15 +10,10 @@ let timerInterval;
 let focusTime = 0;
 let timeGoal = 0;
 let timerOn = false;
+const idleGif = "./assets/paused.png";
+const sendingGif = "./assets/sending.gif";
 const pauseIcon = `<svg xmlns="http://www.w3.org/2000/svg"style="width: 120px; height:120px;"viewBox="0 0 24 24"><title>pause</title><path d="M14,19H18V5H14M6,19H10V5H6V19Z" /></svg>`;
-const playIcon = ` <svg
-    style="width: 120px; height:120px;"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-  >
-    <title>play</title>
-    <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
-  </svg>`;
+const playIcon = ` <svg style="width: 120px; height:120px; xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>file-send</title><path d="M14,2H6C4.89,2 4,2.89 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M12.54,19.37V17.37H8.54V15.38H12.54V13.38L15.54,16.38L12.54,19.37M13,9V3.5L18.5,9H13Z" /></svg>`;
 //formating function for the inputs : double digit < 10;
 allInputs.forEach((input) => {
   input.addEventListener("input", (eve) => {
@@ -70,6 +66,7 @@ function setFocusTime(time) {
   timeGoal = time;
   timerDisplay.innerHTML = timeFormated(time);
   startBtn.innerHTML = playIcon;
+  gifAnimation.src = idleGif;
 }
 
 //Format time seconds -> hh:mm:ss;
@@ -122,6 +119,7 @@ function timer() {
       focusTime = 0;
       timerOn = false;
       startBtn.innerHTML = playIcon;
+      gifAnimation.src = idleGif;
       clearInterval(timerInterval);
     }
   }
@@ -133,8 +131,10 @@ function timerStart() {
   timerOn = !timerOn;
   if (timerOn && focusTime > 0) {
     startBtn.innerHTML = pauseIcon;
+    gifAnimation.src = sendingGif;
     timerfn();
   } else {
+    gifAnimation.src = idleGif;
     startBtn.innerHTML = playIcon;
     clearInterval(timerInterval);
   }

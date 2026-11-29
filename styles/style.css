@@ -1,5 +1,5 @@
 body {
-  background-color: #9bbdf9;
+  background-color: #808080;
   align-items: center;
   display: flex;
   margin-top: 200px;
@@ -7,7 +7,7 @@ body {
 }
 
 button {
-  font-size: large;
+  font-size: small;
   background-color: white;
   box-shadow: 8px 8px 0px black;
   border: 4px black solid;
@@ -26,7 +26,9 @@ button {
   border: solid black 4px;
   border-radius: 12px;
   padding: 50px;
-  background: white;
+  background: #dcd6cf;
+  transition-duration: 200s;
+  transition: width 1s ease-in-out;
 }
 #numbers {
   display: flex;
