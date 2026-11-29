@@ -1,11 +1,77 @@
+body {
+  background-color: #9bbdf9;
+  align-items: center;
+  display: flex;
+  margin-top: 200px;
+  flex-direction: column;
+}
+
+button {
+  font-size: large;
+  background-color: white;
+  box-shadow: 8px 8px 0px black;
+  border: 4px black solid;
+  border-radius: 100%;
+  padding: 10px 10px;
+  transition-duration: 300;
+  transition: all;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 500px;
+  text-align: center;
+  border: solid black 4px;
+  border-radius: 12px;
+  padding: 50px;
+  background: white;
+}
+#numbers {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.presetTime {
+  border-radius: 0;
+  text-align: center;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px black;
+}
+
 #loadingBarContainer {
   width: 100%;
-  height: 20px;
-  background: grey;
+  height: 25px;
+  border: black 3px solid;
+  border-radius: 5px;
+  background: white;
 }
 #loadingBar {
   width: 0%;
-  height: 20px;
-  background: green;
+  height: inherit;
+  border-color: black 3px solid;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #2ec0f9,
+    #2ec0f9 12px,
+    black 8px,
+    black 14px
+  );
   margin: 0;
+  transition: width 1s ease;
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  width: 30px;
+  max-width: fit-content;
+  border: 2px solid black;
+}
+input:focus {
+  border: 2px solid black;
+  outline: none;
 }

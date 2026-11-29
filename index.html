@@ -5,29 +5,40 @@
     <link rel="stylesheet" href="./styles/style.css">
   </head>
   <body>
+    <div class="container">
     <div id="loadingBarContainer">
     <div id="loadingBar"></div>
     </div>
-   
-    <div id="timerDisplay"></div>
-    <button onclick="timerStart()" id="startBtn">START TIMER</button>
+    <div id="numbers">
+        <div id="timerDisplay"></div>
+        <div id="percentageDisplay">0%</div>
+        
+
+    </div>
+    
+
+    <button onclick="timerStart()" id="startBtn"><svg style="width: 120px; height:120px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>play</title><path d="M8,5.14V19.14L19,12.14L8,5.14Z" /></svg>
+
+    </button>
     <div>
       <h3>Set Time</h3>
-      <button onclick="setFocusTime(1500)">25 minutes</button>
-      <button onclick="setFocusTime(2400)">40 minutes</button>
-      <button onclick="setFocusTime(3600)">1 hour</button>
+      <button class="presetTime" onclick="setFocusTime(1500)"><svg style="width: 40px; height:40px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>clock-outline</title><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg> 25 minutes</button>
+      <button class="presetTime" onclick="setFocusTime(2400)"> <svg style="width: 40px; height:40px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>clock-outline</title><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg> 40 minutes</button>
+      <button class="presetTime" onclick="setFocusTime(3600)"> <svg  style="width: 40px; height:40px;"xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>clock-outline</title><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg> 1 hour</button>
       <div>
         <h3>Custom Time</h3>
     <label for="hoursInput" >Hours</label>
       <input class="numberInput" value="00" placeholder="00" min="0" id="hoursInput" type="number"></input>
-      <label>minutes</label>
+      <label for="numberInput">minutes</label>
       <input class="numberInput" value="00" placeholder="00" min="0" max="60" id="minutesInput" type="number"></input>
-      <label>seconds</label>
+      <label for="secondsInput">seconds</label>
       <input  minlength="2" class="numberInput" value="00" placeholder="00" min="0" max="60" id="secondsInput" type="number"></input>
-      <button onclick="submitCustomTime()" type="submit">Submit</button>
+      <button onclick="submitCustomTime()" type="submit"><svg style="width: 45px; height:45px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Submit</title><path d="M19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21M12,7L7,12H10V16H14V12H17L12,7Z" /></svg></button>
     </div>
       
     </div>
+    </div>
+
     <script src="./js/script.js"></script>
   </body>
 </html>

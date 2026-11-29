@@ -9,7 +9,15 @@ let timerInterval;
 let focusTime = 0;
 let timeGoal = 0;
 let timerOn = false;
-
+const pauseIcon = `<svg xmlns="http://www.w3.org/2000/svg"style="width: 120px; height:120px;"viewBox="0 0 24 24"><title>pause</title><path d="M14,19H18V5H14M6,19H10V5H6V19Z" /></svg>`;
+const playIcon = ` <svg
+    style="width: 120px; height:120px;"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+  >
+    <title>play</title>
+    <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+  </svg>`;
 //formating function for the inputs : double digit < 10;
 allInputs.forEach((input) => {
   input.addEventListener("input", (eve) => {
@@ -61,7 +69,7 @@ function setFocusTime(time) {
   focusTime = time;
   timeGoal = time;
   timerDisplay.innerHTML = timeFormated(time);
-  startBtn.innerHTML = "START TIMER";
+  startBtn.innerHTML = playIcon;
 }
 
 //Format time seconds -> hh:mm:ss;
@@ -113,7 +121,7 @@ function timer() {
     } else {
       focusTime = 0;
       timerOn = false;
-      startBtn.innerHTML = "START TIMER";
+      startBtn.innerHTML = playIcon;
       clearInterval(timerInterval);
     }
   }
@@ -124,10 +132,10 @@ function timer() {
 function timerStart() {
   timerOn = !timerOn;
   if (timerOn && focusTime > 0) {
-    startBtn.innerHTML = "PAUSE TIMER";
+    startBtn.innerHTML = pauseIcon;
     timerfn();
   } else {
-    startBtn.innerHTML = "START TIMER";
+    startBtn.innerHTML = playIcon;
     clearInterval(timerInterval);
   }
 }
