@@ -2,9 +2,13 @@
 <html>
   <head>
     <title>Focus bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles/style.css">
   </head>
   <body>
+    <h1 id="title">Study until it's done installing :)</h2>
     <div class="container">
         <div><img id="gifAnimation" src="./assets/paused.png"></div>
     <div id="loadingBarContainer">
@@ -26,7 +30,6 @@
       <button class="presetTime" onclick="setFocusTime(2400)"> <svg style="width: 30px; height:30px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>clock-outline</title><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg><span>40 minutes</span></button>
       <button class="presetTime" onclick="setFocusTime(3600)"> <svg  style="width: 30px; height:30px;"xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>clock-outline</title><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg> 1 hour</button>
       </div>
-      
       <div>
 
     </div>
@@ -44,6 +47,8 @@
       
     </div>
     </div>
+
+    <div id="footer">Made with <span style="color: #d264b6;">&#9829;</span><a href="https://hakimlspace.com"> Hakim-L</a></div>
 
     <script src="./js/script.js"></script>
   </body>
