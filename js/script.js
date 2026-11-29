@@ -5,8 +5,9 @@ const hoursInput = document.getElementById("hoursInput");
 const minutesInput = document.getElementById("minutesInput");
 const secondsInput = document.getElementById("secondsInput");
 const allInputs = document.querySelectorAll(".numberInput");
-
-let focusTime = 1500;
+let timerInterval;
+let focusTime = 0;
+let timeGoal = 0;
 let timerOn = false;
 
 //formating function for the inputs : double digit < 10;
@@ -58,6 +59,7 @@ minutesInput.addEventListener("input", (ev) => {
 function setFocusTime(time) {
   timerOn = false;
   focusTime = time;
+  timeGoal = time;
   timerDisplay.innerHTML = timeFormated(time);
   startBtn.innerHTML = "START TIMER";
 }
@@ -88,15 +90,31 @@ function reverseTimeFormated(hours, minutes, seconds) {
 }
 
 // Timer function : the actual counter
-let timerfn = setInterval(timer, 1000);
+
+function timerfn() {
+  timerInterval = setInterval(timer, 1000);
+}
+
+//helper func : get percentage
+
+function perDiff(a, b) {
+  diff = a - b;
+  return Math.abs((diff / a) * 100);
+}
+
 function timer() {
+  let currentPercentage = perDiff(timeGoal, focusTime);
+
+  loadingBar.style.width = currentPercentage + "%";
+
   if (timerOn) {
-    if (focusTime > 1) {
+    if (focusTime >= 1) {
       focusTime = focusTime - 1;
     } else {
       focusTime = 0;
       timerOn = false;
       startBtn.innerHTML = "START TIMER";
+      clearInterval(timerInterval);
     }
   }
   timerDisplay.innerHTML = timeFormated(focusTime);
@@ -105,12 +123,13 @@ function timer() {
 // start/pause timer
 function timerStart() {
   timerOn = !timerOn;
-  if (timerOn) {
+  if (timerOn && focusTime > 0) {
     startBtn.innerHTML = "PAUSE TIMER";
+    timerfn();
   } else {
     startBtn.innerHTML = "START TIMER";
+    clearInterval(timerInterval);
   }
-  timerfn();
 }
 
 function submitCustomTime() {
