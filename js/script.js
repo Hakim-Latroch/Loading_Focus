@@ -1,6 +1,7 @@
 const gifAnimation = document.getElementById("gifAnimation");
 const loadingBar = document.getElementById("loadingBar");
 const timerDisplay = document.getElementById("timerDisplay");
+const percentageDisplay = document.getElementById("percentageDisplay");
 const startBtn = document.getElementById("startBtn");
 const hoursInput = document.getElementById("hoursInput");
 const minutesInput = document.getElementById("minutesInput");
@@ -111,7 +112,7 @@ function timer() {
   let currentPercentage = perDiff(timeGoal, focusTime);
 
   loadingBar.style.width = currentPercentage + "%";
-
+  percentageDisplay.innerHTML = Math.round(currentPercentage) + "%";
   if (timerOn) {
     if (focusTime >= 1) {
       focusTime = focusTime - 1;
