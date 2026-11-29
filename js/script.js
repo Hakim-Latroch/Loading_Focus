@@ -1,3 +1,4 @@
+const loadingBar = document.getElementById("loadingBar");
 const timerDisplay = document.getElementById("timerDisplay");
 const startBtn = document.getElementById("startBtn");
 const hoursInput = document.getElementById("hoursInput");
