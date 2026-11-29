@@ -87,13 +87,15 @@ function reverseTimeFormated(hours, minutes, seconds) {
 }
 
 // Timer function : the actual counter
-setInterval(timer, 1000);
+let timerfn = setInterval(timer, 1000);
 function timer() {
   if (timerOn) {
     if (focusTime > 1) {
       focusTime = focusTime - 1;
     } else {
       focusTime = 0;
+      timerOn = false;
+      startBtn.innerHTML = "START TIMER";
     }
   }
   timerDisplay.innerHTML = timeFormated(focusTime);
@@ -107,7 +109,7 @@ function timerStart() {
   } else {
     startBtn.innerHTML = "START TIMER";
   }
-  timer();
+  timerfn();
 }
 
 function submitCustomTime() {
