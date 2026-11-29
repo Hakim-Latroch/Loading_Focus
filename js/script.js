@@ -53,13 +53,6 @@ minutesInput.addEventListener("input", (ev) => {
   }
 });
 
-function submitCustomTime() {
-  let hours = parseInt(hoursInput.value);
-  let minutes = parseInt(minutesInput.value);
-  let seconds = parseInt(secondsInput.value);
-  console.log(hours, minutes, seconds);
-}
-
 //set focus time
 function setFocusTime(time) {
   timerOn = false;
@@ -68,7 +61,7 @@ function setFocusTime(time) {
   startBtn.innerHTML = "START TIMER";
 }
 
-//Format time hh:mm:ss;
+//Format time seconds -> hh:mm:ss;
 function timeFormated(time) {
   let hours = Math.floor(time / 3600);
   let minutes = Math.floor((time - hours * 3600) / 60);
@@ -83,6 +76,14 @@ function timeFormated(time) {
     seconds = "0" + seconds;
   }
   return hours + ":" + minutes + ":" + seconds;
+}
+
+// Format time hh:mm:ss -> seconds ;
+function reverseTimeFormated(hours, minutes, seconds) {
+  let hrToSec = hours * 3600;
+  let minToSec = minutes * 60;
+  let totalSeconds = hrToSec + minToSec + seconds;
+  return totalSeconds;
 }
 
 // Timer function : the actual counter
@@ -107,6 +108,14 @@ function timerStart() {
     startBtn.innerHTML = "START TIMER";
   }
   timer();
+}
+
+function submitCustomTime() {
+  let hours = parseInt(hoursInput.value);
+  let minutes = parseInt(minutesInput.value);
+  let seconds = parseInt(secondsInput.value);
+  let customFocusTime = reverseTimeFormated(hours, minutes, seconds);
+  setFocusTime(customFocusTime);
 }
 
 // display time on dom
