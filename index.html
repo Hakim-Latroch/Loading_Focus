@@ -13,13 +13,13 @@
       <button onclick="setFocusTime(3600)">1 hour</button>
       <div>
         <h3>Custom Time</h3>
-    <label>Hours</label>
-      <input min="0" aria-label="hours" id="hours" type="number"></input>
+    <label for="hoursInput" >Hours</label>
+      <input class="numberInput" value="00" placeholder="00" min="0" id="hoursInput" type="number"></input>
       <label>minutes</label>
-      <input min="0" max="60" id="minutes" type="number"></input>
+      <input class="numberInput" value="00" placeholder="00" min="0" max="60" id="minutesInput" type="number"></input>
       <label>seconds</label>
-      <input min="0" max="60" id="seconds" type="number"></input>
-      <button type="submit">Submit</button>
+      <input  minlength="2" class="numberInput" value="00" placeholder="00" min="0" max="60" id="secondsInput" type="number"></input>
+      <button onclick="submitCustomTime()" type="submit">Submit</button>
     </div>
       
     </div>

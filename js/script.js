@@ -1,11 +1,66 @@
 const timerDisplay = document.getElementById("timerDisplay");
 const startBtn = document.getElementById("startBtn");
+const hoursInput = document.getElementById("hoursInput");
+const minutesInput = document.getElementById("minutesInput");
+const secondsInput = document.getElementById("secondsInput");
+const allInputs = document.querySelectorAll(".numberInput");
 
 let focusTime = 1500;
 let timerOn = false;
 
-//set focus time
+//formating function for the inputs : double digit < 10;
+allInputs.forEach((input) => {
+  input.addEventListener("input", (eve) => {
+    let currentValue = parseInt(eve.target.value);
+    if (currentValue < 10) {
+      eve.target.value = "0" + currentValue;
+    } else {
+      eve.target.value = currentValue;
+    }
+    if (currentValue == NaN) {
+      eve.target.value = "0";
+    }
+  });
+});
 
+// limit seconds and minutes to under 60
+// seconds event listener
+secondsInput.addEventListener("input", (e) => {
+  let seconds = e.target.value;
+  let minutes = parseInt(minutesInput.value);
+  if (seconds >= 60) {
+    secondsInput.value = "00";
+    minutes += 1;
+    if (minutes < 10) {
+      minutesInput.setAttribute("value", "0" + minutes);
+    } else {
+      minutesInput.setAttribute("value", minutes);
+    }
+  }
+});
+//minutes event listener
+minutesInput.addEventListener("input", (ev) => {
+  let minutes = ev.target.value;
+  let hours = parseInt(hoursInput.value);
+  if (minutes >= 60) {
+    minutesInput.value = "00";
+    hours += 1;
+    if (hours < 10) {
+      hoursInput.setAttribute("value", "0" + hours);
+    } else {
+      hoursInput.setAttribute("value", hours);
+    }
+  }
+});
+
+function submitCustomTime() {
+  let hours = parseInt(hoursInput.value);
+  let minutes = parseInt(minutesInput.value);
+  let seconds = parseInt(secondsInput.value);
+  console.log(hours, minutes, seconds);
+}
+
+//set focus time
 function setFocusTime(time) {
   timerOn = false;
   focusTime = time;
